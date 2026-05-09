@@ -1,5 +1,6 @@
 from aqt import gui_hooks
 
+
 # 吃掉我们自己发的 insert_hr:... 消息，不做任何提示
 def _on_js_message(handled, message: str, context):
     if isinstance(message, str) and message.startswith("insert_hr:"):
