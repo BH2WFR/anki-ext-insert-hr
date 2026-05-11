@@ -80,8 +80,7 @@ def add_hr_button(buttons, editor):
         cmd="insert_hr",
         func=on_click,
         tip="Insert horizontal rule",
-        label="HR",
-        keys="Ctrl+Alt+H",
+        label="HR"
     )
     buttons.append(btn)
 
