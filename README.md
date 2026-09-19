@@ -1,27 +1,37 @@
-# Insert Horizontal Rule for Anki
+# Anki Addon - Editor Formatting Tools
 
-This add-on adds an `HR` button to the editor toolbar in Anki.
+Restart Anki after changing the add-on files.
 
-Clicking the button inserts a horizontal rule (`<hr>`) into the current field.
+| Button | Behavior |
+| --- | --- |
+| **HR** | Insert a **horizontal rule(line)**.<br/> At the start of styled text, place it before the enclosing inline styles. |
+| **SP** | Insert one **full-width space** (U+3000), replacing a selection if present. |
+| **ED** | At a logical line end, close inline styles before the line breaks.<br/> Preserve all existing breaks; add one `<br>` only if none is present. Preserve the text and styles of subsequent lines. |
+| **CD** | Wrap the selected characters on one line in `<code>`. Do not add a `<pre>` block or a new line. |
 
-## Features
+`ED` requires a collapsed cursor at a logical line end, as defined by HTML line
+breaks and block boundaries. A visual wrap caused by the editor width is not
+an HTML line break. `CD` requires a nonempty selection within one logical line.
+Invalid selections show an English tooltip and leave the field unchanged.
 
-- Adds an `HR` button to the editor toolbar
-- Inserts a horizontal rule into the currently selected field
+## Layout
 
-## Compatibility
+- `__init__.py`: Anki hooks and feedback messages.
+- `buttons.py`: toolbar registration, labels, and English tooltips.
+- `actions.py`: browser scripts implementing each button.
+- `utils.py`: script construction, callbacks, selection handling, and shared DOM helpers.
+- `tests/`: Anki hook tests and QtWebEngine browser regression tests.
 
-- Minimum supported Anki version: `25.09`
+## Verification
 
-## Github Source
+Use a Python environment with PyQt6 and QtWebEngine available (the browser tests
+can use Anki's bundled packages). No collection is opened or modified.
 
-- [https://github.com/BH2WFR/anki-ext-insert-hr](https://github.com/BH2WFR/anki-ext-insert-hr)
+```sh
+python -m unittest discover -s tests -p 'test_*.py'
+QT_QPA_PLATFORM=offscreen python tests/run_browser_tests.py
+```
 
-## Installation
-
-Install from AnkiWeb after publication, or package the add-on as an `.ankiaddon` file for manual installation.
-
-## Notes
-
-- This add-on targets the modern Anki editor used in recent Anki releases.
-- Older Anki versions below `25.09` are not supported.
+The browser suite covers ordinary DOM and Shadow DOM selections, HTML results,
+input events, and native undo/redo. Chromium may remove redundant, unstyled
+`<span>` elements during native HTML insertion.
